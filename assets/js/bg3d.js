@@ -23,6 +23,14 @@
   const ctx = canvas.getContext("2d");
   let W, H;
 
+  /* ---- configuration ---- */
+  const CONFIG = {
+    count: 110,           // number of particles
+    fov: 500,             // field-of-view depth
+    maxLinkDist: 110,     // max screen-distance for connecting lines
+    mouseParallax: 0.025, // mouse parallax strength
+  };
+
   function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
@@ -31,9 +39,9 @@
   window.addEventListener("resize", resize);
 
   /* ---- particles ---- */
-  const COUNT = 110;
-  const FOV = 500;
-  const MAX_LINK_DIST = 110;
+  const COUNT = CONFIG.count;
+  const FOV = CONFIG.fov;
+  const MAX_LINK_DIST = CONFIG.maxLinkDist;
 
   const particles = Array.from({ length: COUNT }, () => ({
     x: (Math.random() - 0.5) * W * 1.6,
@@ -53,8 +61,8 @@
 
   function project(p) {
     const scale = FOV / (FOV + p.z);
-    const sx = p.x * scale + W / 2 + mx * 0.025 * scale;
-    const sy = p.y * scale + H / 2 + my * 0.025 * scale;
+    const sx = p.x * scale + W / 2 + mx * CONFIG.mouseParallax * scale;
+    const sy = p.y * scale + H / 2 + my * CONFIG.mouseParallax * scale;
     return { sx, sy, scale };
   }
 
